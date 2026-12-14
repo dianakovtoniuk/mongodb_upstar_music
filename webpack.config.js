@@ -14,7 +14,7 @@ fs.readdirSync('node_modules')
 module.exports = {
   externals: nodeModules,
   entry: [
-    './src/main.js'
+    './src/main.tsx'
   ],
   target: 'node',
   output: {
@@ -28,11 +28,9 @@ module.exports = {
   module: {
     loaders: [
       {
+        test: /\.tsx?$/,
         exclude: /node_modules/,
-        loader: 'babel',
-        query: {
-          presets: ['react', 'es2015', 'stage-1']
-        }
+        loader: 'ts-loader'
       },
       {
         test: /\.sass$/,
@@ -49,7 +47,7 @@ module.exports = {
     ]
   },
   resolve: {
-    extensions: ['', '.js', '.jsx']
+    extensions: ['', '.ts', '.tsx', '.js', '.jsx']
   },
   devServer: {
     historyApiFallback: true,
